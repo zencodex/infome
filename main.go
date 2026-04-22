@@ -931,12 +931,24 @@ func jsonHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func ipHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	fmt.Fprint(w, getRealIP(r))
+}
+
+func uaHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	fmt.Fprint(w, r.UserAgent())
+}
+
 func main() {
 	port := "8080"
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", handler)
 	mux.HandleFunc("/json", jsonHandler)
+	mux.HandleFunc("/ip", ipHandler)
+	mux.HandleFunc("/ua", uaHandler)
 
 	server := &http.Server{
 		Addr:           ":" + port,
