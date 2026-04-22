@@ -280,8 +280,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>我的网络信息</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --crimson: #C0392B;
@@ -311,7 +310,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
   }
 
   body {
-    font-family: 'Noto Serif SC', serif;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
     background: var(--paper);
     color: var(--text-primary);
     min-height: 100vh;
@@ -390,7 +389,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
     margin-top: 10px;
     font-size: 0.85rem;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Menlo', 'Consolas', 'Courier New', monospace;
     letter-spacing: 0.1em;
   }
 
@@ -418,7 +417,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
     align-items: center;
     gap: 10px;
     font-size: 0.72rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Menlo', 'Consolas', 'Courier New', monospace;
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -491,7 +490,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
   .info-label {
     padding: 13px 20px;
     font-size: 0.8rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Menlo', 'Consolas', 'Courier New', monospace;
     color: var(--text-muted);
     font-weight: 400;
     letter-spacing: 0.03em;
@@ -513,7 +512,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
   }
 
   .info-value.mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Menlo', 'Consolas', 'Courier New', monospace;
     font-size: 0.84rem;
   }
 
@@ -532,7 +531,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
   }
 
   .info-value .ip-display {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Menlo', 'Consolas', 'Courier New', monospace;
     font-size: 1.1rem;
     font-weight: 500;
     color: var(--crimson-dark);
@@ -543,7 +542,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
   .ua-raw {
     margin: 0;
     padding: 14px 20px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Menlo', 'Consolas', 'Courier New', monospace;
     font-size: 0.72rem;
     color: var(--text-secondary);
     background: rgba(192,57,43,0.03);
@@ -621,7 +620,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
   .footer p {
     font-size: 0.75rem;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Menlo', 'Consolas', 'Courier New', monospace;
     letter-spacing: 0.06em;
     line-height: 1.8;
   }
@@ -633,7 +632,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
 
   /* Timestamp live */
   #live-time {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Menlo', 'Consolas', 'Courier New', monospace;
     font-size: 0.88rem;
     color: var(--crimson-dark);
     font-weight: 500;
