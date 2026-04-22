@@ -1,0 +1,18 @@
+# IDEs
+.idea/
+
+# macOS
+.DS_Store
+
+# Compiled object files
+*.o
+*.a
+*.so
+
+# Executables
+app
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
