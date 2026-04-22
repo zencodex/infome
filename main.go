@@ -28,36 +28,36 @@ type IPGeoInfo struct {
 
 // UAInfo holds parsed user-agent info
 type UAInfo struct {
-	Raw        string
-	OS         string
-	OSVersion  string
-	Browser    string
-	BrowserVer string
-	Device     string
-	IsMobile   bool
-	IsBot      bool
+	Raw        string `json:"raw"`
+	OS         string `json:"os"`
+	OSVersion  string `json:"os_version"`
+	Browser    string `json:"browser"`
+	BrowserVer string `json:"browser_version"`
+	Device     string `json:"device"`
+	IsMobile   bool   `json:"is_mobile"`
+	IsBot      bool   `json:"is_bot"`
 }
 
 // PageData is what we pass to the HTML template
 type PageData struct {
-	IP          string
-	Country     string
-	Region      string
-	City        string
-	ISP         string
-	Timezone    string
-	Lat         float64
-	Lon         float64
-	UA          UAInfo
-	Language    string
-	Referer     string
-	Protocol    string
-	Host        string
-	Timestamp   string
-	AcceptLang  string
-	Encoding    string
-	Connection  string
-	GeoOK       bool
+	IP         string  `json:"ip"`
+	Country    string  `json:"country"`
+	Region     string  `json:"region"`
+	City       string  `json:"city"`
+	ISP        string  `json:"isp"`
+	Timezone   string  `json:"timezone"`
+	Lat        float64 `json:"lat"`
+	Lon        float64 `json:"lon"`
+	UA         UAInfo  `json:"user_agent"`
+	Language   string  `json:"language"`
+	Referer    string  `json:"referer"`
+	Protocol   string  `json:"protocol"`
+	Host       string  `json:"host"`
+	Timestamp  string  `json:"timestamp"`
+	AcceptLang string  `json:"accept_language"`
+	Encoding   string  `json:"accept_encoding"`
+	Connection string  `json:"connection"`
+	GeoOK      bool    `json:"geo_ok"`
 }
 
 func getRealIP(r *http.Request) string {
@@ -872,12 +872,7 @@ var tmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
 </html>
 `))
 
-func handler(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/" {
-		http.NotFound(w, r)
-		return
-	}
-
+func buildPageData(r *http.Request) PageData {
 	ip := getRealIP(r)
 	ua := r.UserAgent()
 
@@ -907,9 +902,32 @@ func handler(w http.ResponseWriter, r *http.Request) {
 		data.GeoOK = true
 	}
 
+	return data
+}
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		http.NotFound(w, r)
+		return
+	}
+
+	data := buildPageData(r)
+
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	if err := tmpl.Execute(w, data); err != nil {
 		log.Printf("template error: %v", err)
+	}
+}
+
+func jsonHandler(w http.ResponseWriter, r *http.Request) {
+	data := buildPageData(r)
+
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	enc := json.NewEncoder(w)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(data); err != nil {
+		log.Printf("json encode error: %v", err)
+		http.Error(w, `{"error":"internal server error"}`, http.StatusInternalServerError)
 	}
 }
 
@@ -918,6 +936,7 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", handler)
+	mux.HandleFunc("/json", jsonHandler)
 
 	server := &http.Server{
 		Addr:           ":" + port,
